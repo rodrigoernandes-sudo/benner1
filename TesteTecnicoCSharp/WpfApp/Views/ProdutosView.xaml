@@ -1,0 +1,95 @@
+<UserControl x:Class="WpfApp.Views.ProdutosView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <GroupBox Grid.Row="0" Header="Pesquisa de produtos">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="120" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="120" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Label Grid.Column="0" Content="Nome:" />
+                <TextBox Grid.Column="1"
+                         Text="{Binding FiltroNome, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <Label Grid.Column="2" Content="Código:" />
+                <TextBox Grid.Column="3"
+                         Text="{Binding FiltroCodigo, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <Label Grid.Column="4" Content="Valor inicial:" />
+                <TextBox Grid.Column="5"
+                         Text="{Binding FiltroValorInicial, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <Label Grid.Column="6" Content="Valor final:" />
+                <TextBox Grid.Column="7"
+                         Text="{Binding FiltroValorFinal, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <Button Grid.Column="8"
+                        Content="Incluir"
+                        Command="{Binding IncluirCommand}" />
+            </Grid>
+        </GroupBox>
+
+        <DataGrid Grid.Row="1"
+                  ItemsSource="{Binding ProdutosFiltrados}"
+                  SelectedItem="{Binding SelectedProduto, Mode=TwoWay}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Id" Binding="{Binding Id}" Width="80" />
+                <DataGridTextColumn Header="Nome" Binding="{Binding Nome}" Width="2*" />
+                <DataGridTextColumn Header="Código" Binding="{Binding Codigo}" Width="180" />
+                <DataGridTextColumn Header="Valor"
+                                    Binding="{Binding Valor, StringFormat={}{0:C2}}"
+                                    Width="180" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <GroupBox Grid.Row="2" Header="Cadastro de produto">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="180" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="150" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Label Grid.Column="0" Content="Id:" />
+                <TextBox Grid.Column="1"
+                         Text="{Binding IdEdicao, Mode=OneWay}"
+                         IsReadOnly="True" />
+                <Label Grid.Column="2" Content="Nome:*" />
+                <TextBox Grid.Column="3"
+                         Text="{Binding NomeEdicao, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                         IsEnabled="{Binding EmEdicao}" />
+                <Label Grid.Column="4" Content="Código:*" />
+                <TextBox Grid.Column="5"
+                         Text="{Binding CodigoEdicao, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                         IsEnabled="{Binding EmEdicao}" />
+                <Label Grid.Column="6" Content="Valor:*" />
+                <TextBox Grid.Column="7"
+                         Text="{Binding ValorEdicao, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                         IsEnabled="{Binding EmEdicao}" />
+
+                <StackPanel Grid.Column="8" Orientation="Horizontal">
+                    <Button Content="Editar" Command="{Binding EditarCommand}" />
+                    <Button Content="Salvar" Command="{Binding SalvarCommand}" />
+                    <Button Content="Excluir" Command="{Binding ExcluirCommand}" />
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</UserControl>

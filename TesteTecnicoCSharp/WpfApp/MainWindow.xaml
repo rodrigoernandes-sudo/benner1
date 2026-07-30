@@ -1,0 +1,43 @@
+<Window x:Class="WpfApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:WpfApp.Views"
+        Title="Cadastro de Pessoas, Produtos e Pedidos"
+        Width="1280"
+        Height="820"
+        MinWidth="1050"
+        MinHeight="700"
+        WindowStartupLocation="CenterScreen">
+    <Grid Background="#FFF4F5F7">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="72" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#FF243447" Padding="22,12">
+            <StackPanel>
+                <TextBlock Text="Teste Técnico - Programador C#"
+                           Foreground="White"
+                           FontSize="24"
+                           FontWeight="SemiBold" />
+                <TextBlock Text="WPF .NET Framework 4.6 | MVVM | JSON | LINQ"
+                           Foreground="#FFD7E0EA"
+                           FontSize="13" />
+            </StackPanel>
+        </Border>
+
+        <TabControl Grid.Row="1"
+                    Margin="12"
+                    SelectedIndex="{Binding SelectedTabIndex, Mode=TwoWay}">
+            <TabItem Header="Pessoas">
+                <views:PessoasView DataContext="{Binding Pessoas}" />
+            </TabItem>
+            <TabItem Header="Produtos">
+                <views:ProdutosView DataContext="{Binding Produtos}" />
+            </TabItem>
+            <TabItem Header="Pedidos">
+                <views:PedidosView DataContext="{Binding Pedidos}" />
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

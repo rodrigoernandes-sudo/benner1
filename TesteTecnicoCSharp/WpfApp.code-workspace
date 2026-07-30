@@ -1,0 +1,12 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "dotnet.defaultSolution": "disable",
+    "dotnet.preferCSharpExtension": false,
+    "dotnet.server.useOmnisharp": false
+  }
+}

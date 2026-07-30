@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "hqhokA130gA=",
+  "success": true,
+  "projectFilePath": "D:\\TesteTecnicoCSharp\\WpfApp\\WpfApp.csproj",
+  "expectedPackageFiles": [
+    "D:\\TesteTecnicoCSharp\\.packages\\microsoft.netframework.referenceassemblies\\1.0.3\\microsoft.netframework.referenceassemblies.1.0.3.nupkg.sha512",
+    "D:\\TesteTecnicoCSharp\\.packages\\microsoft.netframework.referenceassemblies.net46\\1.0.3\\microsoft.netframework.referenceassemblies.net46.1.0.3.nupkg.sha512"
+  ],
+  "logs": []
+}
